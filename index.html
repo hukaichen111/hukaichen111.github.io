@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>PAC下载站</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        .header { background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: bold; color: #333; }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: #333; font-size: 16px; }
+        .nav-links a:hover { color: #007bff; }
+        .main { min-height: calc(100vh - 60px); background: #f5f5f5; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .main-title { font-size: 36px; color: #333; margin-bottom: 10px; }
+        .subtitle { font-size: 18px; color: #666; margin-bottom: 30px; }
+        .btn { padding: 12px 30px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin: 0 10px; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">PAC下载站</div>
+        <div class="nav-links">
+            <a href="#download">产品下载</a>
+            <a href="#contact">联系我们</a>
+            <a href="#vip">购买会员</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <h1 class="main-title">PAC下载站</h1>
+        <p class="subtitle">#好在精选,乐于分享#</p>
+        <div>
+            <a href="#download" class="btn">立即下载</a>
+        </div>
+    </div>
+
+    <script>
+        const SUPABASE_URL = "https://auhajgoikzzxabwscjkr.supabase.co";
+        // ========== 这里替换成你的完整可发布密钥 ==========
+        const SUPABASE_KEY = "sb_publishable_5x9xZCCgfVTtmUCasBCpyA_a4pz9WT7";
+
+        async function checkAuth() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                window.location.href = "login.html";
+            }
+        }
+        checkAuth();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    </script>
+</body>
+</html>

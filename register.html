@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>注册 - PAC下载站</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f5f5f5; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { text-align: center; color: #333; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #0056b3; }
+        .error { color: red; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>注册 PAC下载站</h2>
+        <input type="email" id="email" placeholder="邮箱" required>
+        <input type="password" id="password" placeholder="密码" required>
+        <input type="text" id="inviteCode" placeholder="邀请码（必填）" required>
+        <button onclick="register()">注册</button>
+        <div class="error" id="errorMsg"></div>
+        <p style="text-align:center;margin-top:15px;">已有账号？<a href="login.html">登录</a></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = "https://auhajgoikzzxabwscjkr.supabase.co";
+        // 替换成你的完整密钥
+        const SUPABASE_KEY = "sb_publishable_5x9xZCCgfVTtmUCasBCpyA_a4pz9WT7";
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const validInviteCode = "PACNB";
+
+        async function register() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const inviteCode = document.getElementById('inviteCode').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (inviteCode !== validInviteCode) {
+                errorMsg.textContent = "邀请码错误，请输入正确的邀请码";
+                return;
+            }
+
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password
+            });
+
+            if (error) {
+                errorMsg.textContent = error.message;
+                return;
+            }
+            alert("注册成功！请登录");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>
